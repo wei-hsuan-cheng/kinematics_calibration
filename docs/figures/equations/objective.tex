@@ -1,0 +1,6 @@
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[T1]{fontenc}
+\begin{document}
+$\displaystyle \boldsymbol\theta^{*} = \arg\min_{\boldsymbol\theta}\; \sum_{p}\Big[\,\underbrace{\tfrac{1}{N_p}\textstyle\sum_{s,i}\big\lVert \mathbf{x}(\mathbf{q}_{p,s,i};\boldsymbol\theta)-\boldsymbol\mu_{p,s}\big\rVert^2}_{\text{spread in each socket}} + \underbrace{\big(\lVert\boldsymbol\mu_{p,0}-\boldsymbol\mu_{p,1}\rVert - d\big)^2}_{\text{socket distance}}\Big] + P\,\lambda\,\lVert\boldsymbol\theta-\boldsymbol\theta_{\text{nominal}}\rVert^2$
+\end{document}

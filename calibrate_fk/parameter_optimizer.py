@@ -1,8 +1,6 @@
 import os
-import tkinter as tk
 import xml.etree.ElementTree as ET
 from copy import deepcopy
-from tkinter import filedialog
 from typing import Dict, List, Optional, Set, Tuple
 from pprint import pprint
 
@@ -13,9 +11,6 @@ import yourdfpy
 from forwardkinematics import GenericURDFFk
 
 from calibrate_fk.utils import evaluate_model, read_data, replace_mesh_with_cylinder
-
-root = tk.Tk()
-root.withdraw()
 
 class UrdfNotLoadedException(Exception):
     pass
@@ -89,6 +84,10 @@ class ParameterOptimizer():
     def load_model(self, filename: Optional[str] = None) -> None:
         if filename is None:
             default_model_directory = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../assets")
+            # only for the file dialog: importing this module must work without a display
+            import tkinter as tk
+            from tkinter import filedialog
+            tk.Tk().withdraw()
             print("Select a urdf model.")
             self._urdf_file = filedialog.askopenfilename(
                 title="Select a urdf model",

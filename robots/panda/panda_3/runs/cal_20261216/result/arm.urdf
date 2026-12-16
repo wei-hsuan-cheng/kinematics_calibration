@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="calibrated_arm">
+  <link name="panda_link0" />
+  <link name="panda_link1" />
+  <link name="panda_link2" />
+  <link name="panda_link3" />
+  <link name="panda_link4" />
+  <link name="panda_link5" />
+  <link name="panda_link6" />
+  <link name="panda_link7" />
+  <link name="panda_link8" />
+  <link name="panda_hand" />
+  <link name="panda_hand_tcp" />
+  <link name="ball_link" />
+  <joint name="panda_joint1" type="revolute">
+    <origin xyz="1.2611947084101073e-17 -9.986903115953295e-17 0.333" rpy="-1.5372643507464076e-17 1.5355148215701794e-17 1.1611495000915209e-17" />
+    <parent link="panda_link0" />
+    <child link="panda_link1" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-2.8973" upper="2.8973" effort="0" velocity="0" />
+  </joint>
+  <joint name="panda_joint2" type="revolute">
+    <origin xyz="-0.00010581695128842269 0.00033175124965626124 -1.013237705299167e-17" rpy="-1.566797361361997 -0.0005336399320353527 -3.423118997571052e-09" />
+    <parent link="panda_link1" />
+    <child link="panda_link2" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-1.7628" upper="1.7628" effort="0" velocity="0" />
+  </joint>
+  <joint name="panda_joint3" type="revolute">
+    <origin xyz="-4.101323828039262e-05 -0.3162059271849088 0.0003317488725459344" rpy="1.5677813662290392 0.007127369864754183 -0.0005206830733922945" />
+    <parent link="panda_link2" />
+    <child link="panda_link3" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-2.8973" upper="2.8973" effort="0" velocity="0" />
+  </joint>
+  <joint name="panda_joint4" type="revolute">
+    <origin xyz="0.08250478491898242 -0.0008129712242274473 0.0002069478998417844" rpy="1.5722229950144178 0.001059215994064678 -0.007061898786873915" />
+    <parent link="panda_link3" />
+    <child link="panda_link4" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.0718" upper="-0.0698" effort="0" velocity="0" />
+  </joint>
+  <joint name="panda_joint5" type="revolute">
+    <origin xyz="-0.08251742379467683 0.3842941846135905 0.0008126237942324936" rpy="-1.5699845547557019 0.003759919284984519 -0.0010315650556318241" />
+    <parent link="panda_link4" />
+    <child link="panda_link5" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-2.8973" upper="2.8973" effort="0" velocity="0" />
+  </joint>
+  <joint name="panda_joint6" type="revolute">
+    <origin xyz="-8.992574346466108e-05 0.0005539018224937488 0.0002948298448559142" rpy="1.5672779918438768 0.0015944442227957853 0.0037590837821215527" />
+    <parent link="panda_link5" />
+    <child link="panda_link6" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-0.0175" upper="3.7525" effort="0" velocity="0" />
+  </joint>
+  <joint name="panda_joint7" type="revolute">
+    <origin xyz="0.08550766808020646 7.877538393134958e-06 -0.0005531962530624492" rpy="1.5704885264957853 -4.974021742445919e-07 -0.0015819190801867414" />
+    <parent link="panda_link6" />
+    <child link="panda_link7" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-2.8973" upper="2.8973" effort="0" velocity="0" />
+  </joint>
+  <joint name="panda_joint8" type="fixed">
+    <origin xyz="0.0 0.0 0.107" rpy="0.0 0.0 0.0" />
+    <parent link="panda_link7" />
+    <child link="panda_link8" />
+  </joint>
+  <joint name="panda_hand_joint" type="fixed">
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 -0.7853981633974483" />
+    <parent link="panda_link8" />
+    <child link="panda_hand" />
+  </joint>
+  <joint name="panda_hand_tcp_joint" type="fixed">
+    <origin xyz="0.0 0.0 0.1034" rpy="0.0 0.0 0.0" />
+    <parent link="panda_hand" />
+    <child link="panda_hand_tcp" />
+  </joint>
+  <joint name="ball_joint" type="fixed">
+    <origin xyz="-0.0009230141742805717 -0.00701485817893832 0.0330661463070101" rpy="0.0 0.0 0.0" />
+    <parent link="panda_hand_tcp" />
+    <child link="ball_link" />
+  </joint>
+</robot>

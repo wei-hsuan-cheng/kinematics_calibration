@@ -18,6 +18,16 @@ The repo is forked from [`platonics-delft/kinematics_calibration`](https://githu
 </table>
 
 
+## Quick start: three scripts
+From the robot's URDF to a calibrated URDF, a report and slides. Describe the robot once in `robots/<robot>/<arm>/robot.yaml` (the URDF, the flange and the sphere offset), then:
+```bash
+scripts/new_session.sh --robot robots/<robot>/<arm>
+scripts/record.sh --position front     # repeat with a new name for every place of the tool; --sim: without a robot
+scripts/calibrate.sh                   # -> runs/cal_<date>/{result,report}
+```
+Full guide: [`docs/pipeline.md`](docs/pipeline.md). The sections below describe the single steps, which still work on their own.
+
+
 ## Installation
 
 
@@ -43,6 +53,8 @@ Install the python package `calibrate_fk` in a virtual environment, so that pip 
 python3 -m virtualenv ~/.venvs/mukca   # or: python3 -m venv ~/.venvs/mukca, or: uv venv -p 3.10 ~/.venvs/mukca
 ~/.venvs/mukca/bin/pip install -e <path/to/kinematics_calibration>
 ```
+For the slides of the [three scripts](docs/pipeline.md), also `~/.venvs/mukca/bin/pip install python-pptx`.
+
 Or install it through poetry with `poetry install`. All dependencies are available for x86_64 and aarch64 (e.g. Jetson with JetPack 6), Python 3.10. Create the environment on each machine, do not copy it.
 
 
@@ -331,6 +343,7 @@ Franzese, G., Spahn, M., Kober, J. and Della Santina, C., 2025. MUKCa: Accurate 
 If the repository is mounted into a container that runs with a different uid than the owner of the files, the container cannot write recordings to `data` or results to `calibrated_urdf`. Give the container user write access on the host:
 ```bash
 cd <path/to/kinematics_calibration>
-setfacl -R -m u:<container uid>:rwX,d:u:<container uid>:rwX,d:u:<host uid>:rwX data calibrated_urdf
+setfacl -R -m u:<container uid>:rwX,d:u:<container uid>:rwX,d:u:<host uid>:rwX data calibrated_urdf robots
+setfacl -m u:<container uid>:rwx .   # only for the three scripts, which write .session.json here
 ```
-Use `id -u` in the container and on the host to get the uids. Undo it with `setfacl -R -b data calibrated_urdf`.
+Use `id -u` in the container and on the host to get the uids. Undo it with `setfacl -R -b data calibrated_urdf robots` and `setfacl -b .`.

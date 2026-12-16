@@ -1,0 +1,26 @@
+# Robot config of the kinematics calibration. Copy it to robots/<robot>/<arm>/robot.yaml.
+# Required: robot.urdf, robot.flange, sphere.xyz. Everything else has the default shown here.
+# Paths: ~ and $VARS are expanded; relative paths are relative to this file.
+
+robot:
+  urdf: my_arm.urdf            # may hold more than the arm (second arm, head, ...): only base -> flange is used
+  flange: tool0                # link the sphere is mounted on
+  # title: My arm              # name in the report and slides; default: the folder name
+  # base: base_link            # default: the link the first moving joint is attached to
+
+sphere:
+  xyz: [0, 0, 0.04]            # sphere centre in the flange frame [m], roughly (a few cm off is fine: it is calibrated)
+
+# tool:
+#   socket_distance: 0.05      # distance between the two socket centres [m], measured with a caliper
+
+# record:
+#   topic: /joint_states       # sensor_msgs/msg/JointState with at least the arm's joints
+#   points_per_socket: 20      # target shown while recording
+
+# calibrate:
+#   extra_joints: []           # fixed joints between base and flange to calibrate too (e.g. a force sensor's mount)
+#   regularizer: 1.0e-4        # how strongly the origins are held at the nominal values
+#   validation_fraction: 0.2   # part of each recording kept out of the fit, at most validation_points per socket
+#   validation_points: 5
+#   seed: 0                    # which points: random, always the same for the same seed

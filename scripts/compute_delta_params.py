@@ -1,4 +1,4 @@
-"""Write urdf_delta_params.yaml: calibrated urdf parameters compared with the nominal urdf.
+"""Write kinematic_params.yaml: calibrated urdf parameters compared with the nominal urdf.
 
 For each optimized joint (config_optimizer/<model>.yaml), with the change expressed in the
 joint's own (nominal) frame:
@@ -9,7 +9,7 @@ joint's own (nominal) frame:
 
 Usage:
   python3 compute_delta_params.py --model <your_arm>/train
-  -> calibrated_urdf/<your_arm>/train/urdf_delta_params.yaml (+ markdown table on stdout)
+  -> calibrated_urdf/<your_arm>/train/kinematic_params.yaml (+ markdown table on stdout)
 """
 import argparse
 import glob
@@ -124,7 +124,7 @@ HEADER = """\
 """
 
 
-def write_delta_params(model_folder, nominal_urdf, joint_names, output_name="urdf_delta_params.yaml"):
+def write_delta_params(model_folder, nominal_urdf, joint_names, output_name="kinematic_params.yaml"):
     calibrated_urdf = os.path.join(model_folder, os.path.basename(nominal_urdf))
     deltas = compute_delta_params(nominal_urdf, calibrated_urdf, joint_names)
     content = {
@@ -140,7 +140,7 @@ def write_delta_params(model_folder, nominal_urdf, joint_names, output_name="urd
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Write urdf_delta_params.yaml (calibrated vs nominal urdf parameters)")
+    parser = argparse.ArgumentParser(description="Write kinematic_params.yaml (calibrated vs nominal urdf parameters)")
     parser.add_argument("--model", "-m", required=True, help="Calibrated model folder in calibrated_urdf, e.g. <your_arm>/train")
     parser.add_argument("--urdf", "-u", default=None, help="Nominal urdf name in urdf/ (default: the .urdf in the model folder)")
     args = parser.parse_args()

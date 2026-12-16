@@ -1,0 +1,153 @@
+# Kinematics calibration: change of each joint origin, calibrated vs nominal urdf.
+# Written by kinematics_calibration/scripts/compute_delta_params.py.
+#
+# For config (robot description): calibrated origin = nominal + delta, exactly
+#   dxyz_m   : calibrated xyz - nominal xyz [m], parent frame
+#   drpy_rad : calibrated rpy - nominal rpy [rad], component-wise, wrapped to (-pi, pi]
+#              urdf rpy = [roll, pitch, yaw], R = Rz(yaw) Ry(pitch) Rx(roll)
+#              A difference of the rpy numbers, not a rotation: only valid on the same
+#              nominal rpy (see nominal below), and not to be read physically.
+#
+# To read (human):
+#   dxyz_mm, dpos_norm_mm : dxyz_m in mm, and its norm
+#   drpy_deg              : drpy_rad in deg (which urdf angle numbers changed)
+#   rot_deg, drot_norm_deg: the physical rotation R_nominal^T R_calibrated as a rotation
+#                           vector [rx, ry, rz] in the nominal joint frame [deg], and its angle.
+#                           Revolute joint with axis z: rx, ry = axis tilt, rz = zero (encoder) offset.
+#   Example, a joint with nominal rpy -90, 0, 90 deg: drpy_deg [0, 0.27, 0] and rot_deg [0, 0, 0.27]
+#   = the pitch number changed, which for this joint is a 0.27 deg rotation about the joint axis,
+#   i.e. an encoder zero offset.
+#   Near pitch +-90 deg roll and yaw trade off in drpy_deg (e.g. -0.28 / +0.28): read rot_deg.
+#
+# nominal, calibrated: the joint origins of both urdfs (calibrated = nominal + dxyz_m, drpy_rad).
+nominal_urdf: robots/panda/panda_3/runs/cal_20261216/model/arm.urdf
+calibrated_urdf: robots/panda/panda_3/runs/cal_20261216/result/arm.urdf
+joints:
+  panda_joint1:
+    type: revolute
+    axis: 0.0 0.0 1.0
+    dxyz_mm: [0.0, -0.0, 0.0]
+    dpos_norm_mm: 0.0
+    drpy_deg: [-0.0, 0.0, 0.0]
+    rot_deg: [0.0, 0.0, 0.0]
+    drot_norm_deg: 0.0
+    dxyz_m: [0.0, -0.0, 0.0]
+    drpy_rad: [-0.0, 0.0, 0.0]
+    nominal:
+      xyz: [0.0, 0.0, 0.333]
+      rpy: [0.0, 0.0, 0.0]
+    calibrated:
+      xyz: [0.0, -0.0, 0.333]
+      rpy: [-0.0, 0.0, 0.0]
+  panda_joint2:
+    type: revolute
+    axis: 0.0 0.0 1.0
+    dxyz_mm: [-0.106, 0.332, -0.0]
+    dpos_norm_mm: 0.348
+    drpy_deg: [0.2291, -0.0306, -0.0]
+    rot_deg: [0.2291, -0.0001, -0.0306]
+    drot_norm_deg: 0.2312
+    dxyz_m: [-0.000105816951, 0.00033175125, -0.0]
+    drpy_rad: [0.003998965433, -0.000533639932, -3.423e-09]
+    nominal:
+      xyz: [0.0, 0.0, 0.0]
+      rpy: [-1.570796327, 0.0, 0.0]
+    calibrated:
+      xyz: [-0.000105816951, 0.00033175125, -0.0]
+      rpy: [-1.566797361362, -0.000533639932, -3.423e-09]
+  panda_joint3:
+    type: revolute
+    axis: 0.0 0.0 1.0
+    dxyz_mm: [-0.041, -0.206, 0.332]
+    dpos_norm_mm: 0.393
+    drpy_deg: [-0.1727, 0.4084, -0.0298]
+    rot_deg: [-0.1726, -0.0292, -0.4084]
+    drot_norm_deg: 0.4444
+    dxyz_m: [-4.1013238e-05, -0.000205927185, 0.000331748873]
+    drpy_rad: [-0.003014960566, 0.007127369865, -0.000520683073]
+    nominal:
+      xyz: [0.0, -0.316, 0.0]
+      rpy: [1.570796327, 0.0, 0.0]
+    calibrated:
+      xyz: [-4.1013238e-05, -0.316205927185, 0.000331748873]
+      rpy: [1.567781366229, 0.007127369865, -0.000520683073]
+  panda_joint4:
+    type: revolute
+    axis: 0.0 0.0 1.0
+    dxyz_mm: [0.005, -0.813, 0.207]
+    dpos_norm_mm: 0.839
+    drpy_deg: [0.0817, 0.0607, -0.4046]
+    rot_deg: [0.082, -0.4047, -0.0604]
+    drot_norm_deg: 0.4173
+    dxyz_m: [4.784919e-06, -0.000812971224, 0.0002069479]
+    drpy_rad: [0.00142666822, 0.001059215994, -0.007061898787]
+    nominal:
+      xyz: [0.0825, 0.0, 0.0]
+      rpy: [1.570796327, 0.0, 0.0]
+    calibrated:
+      xyz: [0.082504784919, -0.000812971224, 0.0002069479]
+      rpy: [1.572222995014, 0.001059215994, -0.007061898787]
+  panda_joint5:
+    type: revolute
+    axis: 0.0 0.0 1.0
+    dxyz_mm: [-0.017, 0.294, 0.813]
+    dpos_norm_mm: 0.864
+    drpy_deg: [0.0465, 0.2154, -0.0591]
+    rot_deg: [0.0466, 0.0592, 0.2154]
+    drot_norm_deg: 0.2282
+    dxyz_m: [-1.7423795e-05, 0.000294184614, 0.000812623794]
+    drpy_rad: [0.000811772039, 0.003759919285, -0.001031565056]
+    nominal:
+      xyz: [-0.0825, 0.384, 0.0]
+      rpy: [-1.570796327, 0.0, 0.0]
+    calibrated:
+      xyz: [-0.082517423795, 0.384294184614, 0.000812623794]
+      rpy: [-1.569984554756, 0.003759919285, -0.001031565056]
+  panda_joint6:
+    type: revolute
+    axis: 0.0 0.0 1.0
+    dxyz_mm: [-0.09, 0.554, 0.295]
+    dpos_norm_mm: 0.634
+    drpy_deg: [-0.2016, 0.0914, 0.2154]
+    rot_deg: [-0.2018, 0.2155, -0.091]
+    drot_norm_deg: 0.3089
+    dxyz_m: [-8.9925743e-05, 0.000553901822, 0.000294829845]
+    drpy_rad: [-0.003518334951, 0.001594444223, 0.003759083782]
+    nominal:
+      xyz: [0.0, 0.0, 0.0]
+      rpy: [1.570796327, 0.0, 0.0]
+    calibrated:
+      xyz: [-8.9925743e-05, 0.000553901822, 0.000294829845]
+      rpy: [1.567277991844, 0.001594444223, 0.003759083782]
+  panda_joint7:
+    type: revolute
+    axis: 0.0 0.0 1.0
+    dxyz_mm: [-2.492, 0.008, -0.553]
+    dpos_norm_mm: 2.553
+    drpy_deg: [-0.0176, -0.0, -0.0906]
+    rot_deg: [-0.0176, -0.0906, 0.0]
+    drot_norm_deg: 0.0923
+    dxyz_m: [-0.00249233192, 7.877538e-06, -0.000553196253]
+    drpy_rad: [-0.000307800299, -4.97402e-07, -0.00158191908]
+    nominal:
+      xyz: [0.088, 0.0, 0.0]
+      rpy: [1.570796327, 0.0, 0.0]
+    calibrated:
+      xyz: [0.08550766808, 7.877538e-06, -0.000553196253]
+      rpy: [1.570488526496, -4.97402e-07, -0.00158191908]
+  ball_joint:
+    type: fixed
+    axis: null
+    dxyz_mm: [-0.923, -7.015, -6.934]
+    dpos_norm_mm: 9.906
+    drpy_deg: [0.0, 0.0, 0.0]
+    rot_deg: [0.0, 0.0, 0.0]
+    drot_norm_deg: 0.0
+    dxyz_m: [-0.000923014174, -0.007014858179, -0.006933853693]
+    drpy_rad: [0.0, 0.0, 0.0]
+    nominal:
+      xyz: [0.0, 0.0, 0.04]
+      rpy: [0.0, 0.0, 0.0]
+    calibrated:
+      xyz: [-0.000923014174, -0.007014858179, 0.033066146307]
+      rpy: [0.0, 0.0, 0.0]

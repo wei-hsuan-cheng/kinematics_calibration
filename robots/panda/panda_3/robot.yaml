@@ -1,0 +1,9 @@
+# Kinematics calibration of a Franka Panda (keys: ../../../config/robot_template.yaml).
+robot:
+  urdf: ../../../urdf/panda.urdf
+  flange: panda_hand_tcp
+  title: Franka Panda 3
+sphere:
+  xyz: [0, 0, 0.04]
+tool:
+  socket_distance: 0.05   # between the two socket centres [m]; not calibrated: measure the printed tool with a caliper
