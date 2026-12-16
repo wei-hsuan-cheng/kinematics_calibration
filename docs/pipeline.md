@@ -2,6 +2,17 @@
 
 From the robot's URDF to a calibrated URDF, a report and slides. Run the scripts from any folder: they find the repository, the Python venv, ROS and the current session by themselves. Every script has `--help`.
 
+## Once per machine
+
+```bash
+cd <kinematics_calibration>
+sudo apt install python3-venv
+python3 -m venv ~/.venvs/mukca                      # Python 3.10
+~/.venvs/mukca/bin/pip install -e . python-pptx     # python-pptx: for the slides
+```
+
+No `colcon build` is needed. Recording on a real robot also needs ROS 2 in `/opt/ros`.
+
 ## Once per robot
 
 Create `robots/<robot>/<arm>/robot.yaml` from [`config/robot_template.yaml`](../config/robot_template.yaml). The main keys:
@@ -19,8 +30,6 @@ tool:
 - The arm is cut out of the URDF (first moving joint to `flange`) and the sphere is added to that copy. Your URDF is not changed.
 - `sphere.xyz` may be a few cm off: it is calibrated too.
 - `tool.socket_distance` is **not** calibrated. It sets the scale of the result, so measure the printed tool: 1 % wrong here makes the calibrated arm about 1 % too long or too short, and the errors in the report do not show it.
-
-Once per machine: the calibration venv ([README](../README.md#installation)), and in it, for the slides, `pip install python-pptx`. No ROS package has to be built.
 
 ## Once per calibration
 

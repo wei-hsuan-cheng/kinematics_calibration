@@ -19,7 +19,20 @@ The repo is forked from [`platonics-delft/kinematics_calibration`](https://githu
 
 
 ## Quick start: three scripts
-From the robot's URDF to a calibrated URDF, a report and slides. Describe the robot once in `robots/<robot>/<arm>/robot.yaml` (the URDF, the flange and the sphere offset), then:
+From the robot's URDF to a calibrated URDF, a report and slides.
+
+**1. Install first**, once per machine (Python 3.10; no `colcon build` needed):
+```bash
+cd <path/to/kinematics_calibration>
+sudo apt install python3-venv
+python3 -m venv ~/.venvs/mukca
+~/.venvs/mukca/bin/pip install -e . python-pptx
+```
+Recording on a real robot also needs ROS 2 in `/opt/ros`, on the machine or in the container where you record.
+
+**2. Describe the robot**, once per robot, in `robots/<robot>/<arm>/robot.yaml`: the URDF, the flange, the sphere offset and the socket distance.
+
+**3. Run the scripts**:
 ```bash
 scripts/new_session.sh --robot robots/<robot>/<arm>
 scripts/record.sh --position front     # repeat with a new name for every place of the tool; --sim: without a robot
@@ -31,7 +44,19 @@ Full guide: [`docs/pipeline.md`](docs/pipeline.md). The sections below describe 
 ## Installation
 
 
-### Recorder (ROS 2 Humble)
+### Calibration (Python, no ROS)
+Install the python package `calibrate_fk` in a virtual environment, so that pip does not replace the numpy, scipy and matplotlib used by ROS:
+```bash
+python3 -m virtualenv ~/.venvs/mukca   # or: python3 -m venv ~/.venvs/mukca, or: uv venv -p 3.10 ~/.venvs/mukca
+~/.venvs/mukca/bin/pip install -e <path/to/kinematics_calibration>
+```
+For the slides of the [three scripts](docs/pipeline.md), also `~/.venvs/mukca/bin/pip install python-pptx`.
+
+Or install it through poetry with `poetry install`. All dependencies are available for x86_64 and aarch64 (e.g. Jetson with JetPack 6), Python 3.10. Create the environment on each machine, do not copy it.
+
+
+### Old recorder (ROS 2 Humble)
+Only for `ros2 launch calibration_tools ...` in [Record the data](#record-the-data). The three scripts do not need this build.
 ```bash
 cd <workspace_dir>
 NUM_JOBS=2 && \
@@ -45,17 +70,6 @@ colcon build --symlink-install \
   --cmake-args -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release && \
   . install/setup.bash
 ```
-
-
-### Calibration (Python, no ROS)
-Install the python package `calibrate_fk` in a virtual environment, so that pip does not replace the numpy, scipy and matplotlib used by ROS:
-```bash
-python3 -m virtualenv ~/.venvs/mukca   # or: python3 -m venv ~/.venvs/mukca, or: uv venv -p 3.10 ~/.venvs/mukca
-~/.venvs/mukca/bin/pip install -e <path/to/kinematics_calibration>
-```
-For the slides of the [three scripts](docs/pipeline.md), also `~/.venvs/mukca/bin/pip install python-pptx`.
-
-Or install it through poetry with `poetry install`. All dependencies are available for x86_64 and aarch64 (e.g. Jetson with JetPack 6), Python 3.10. Create the environment on each machine, do not copy it.
 
 
 ## Overview
